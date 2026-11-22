@@ -48,7 +48,7 @@ class ListManager{
     constructor(){
         this.gear = ["Hat","Top","Bottom","Gloves","Cape","Shoes"]
         this.labels = ["Warrior","Mage","Pirate","Thief","Bowman","Registry","White Hole","Leap","Crit Damage","Attack","Damage","Boss"]
-        this.amount = [1,1,1,1,1,3,3,3,1,1,1,1]
+        this.amount = [1,1,1,1,1,3,3,3,1,3,0,0]
         this.gearList = new cellList(this.gear,1)
         this.labelList = new cellList(this.labels,3)
         this.all = []
