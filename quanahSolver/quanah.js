@@ -206,7 +206,7 @@ function solve(){
         lineNames.push(i+1)
     }
     // let test = [["e", 6, 9, 10], ["e", 4, 6, 9], ["e", 3, 4, 11], ["e", 5, 6, 11], ["e", 9, 10, 11], ["e", 8, 10, 11],…]
-
+    
     let solver = new NodeSolver(page.all,lineNames,page.amount,page.numberOfGears)
     
     let answer = solver.solve()

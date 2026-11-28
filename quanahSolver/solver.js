@@ -108,6 +108,7 @@ class NodeSolver extends Solver{
         this.hardLimit = 1
         this.lines = equips;
         this.gearPieces = ["a","b","c","d","e","f"];
+        this.getGearPieces();
         this.gearPieces.sort();
         this.sorted = [];
         this.trueLength = [];
@@ -123,6 +124,14 @@ class NodeSolver extends Solver{
         this.fillBuckets();
 
     }
+    getGearPieces(){
+        this.gearPieces = []
+        for(let i = 0;i<this.lines.length;i++){
+            if(!this.inside(this.lines[i][0],this.gearPieces)){
+                this.gearPieces.push(this.lines[i][0])
+            }
+        }
+    }
     // what to call to run the solver and get back the list of outputs
     solve(){
         let curr = []
@@ -130,7 +139,7 @@ class NodeSolver extends Solver{
             curr.push([i,0])
         }
         // impossible case
-        if(this.lines.length < this.optimalNodeSlots){
+        if(this.lines.length < this.optimalNodeSlots || this.gearPieces.length<this.optimalNodeSlots){
             return "You do not have enough equipment for this combination"
         }
         let nodeTotal = []
