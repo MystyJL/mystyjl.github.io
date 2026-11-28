@@ -101,7 +101,7 @@ class Solver{
 class NodeSolver extends Solver{
     // hat, top, bot, cape, gloves, shoes = a,b,c,d,e,f
     // warrior, mage, archer, theif, pirate, registry, leap, white hole, damage, boss, crit, attack
-    constructor(equips,lineNames,amounts){
+    constructor(equips,lineNames,amounts,slots){
         super();
         this.amounts = amounts
         this.lineNames = lineNames
@@ -116,7 +116,7 @@ class NodeSolver extends Solver{
         this.sortedInOrder = [];
         this.leng = [];
 
-        this.optimalNodeSlots = 6;
+        this.optimalNodeSlots = slots;
 
 
         // this.clean();

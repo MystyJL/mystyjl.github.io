@@ -49,6 +49,7 @@ class ListManager{
         this.gear = ["Hat","Top","Bottom","Gloves","Cape","Shoes"]
         this.labels = ["Warrior","Mage","Pirate","Thief","Bowman","Registry","White Hole","Leap","Crit Damage","Attack","Damage","Boss"]
         this.amount = [1,1,1,1,1,3,3,3,1,3,0,0]
+        this.numberOfGears = 6
         this.gearList = new cellList(this.gear,1)
         this.labelList = new cellList(this.labels,3)
         this.all = []
@@ -77,9 +78,13 @@ class ListManager{
         if(total>18){
             this.error.appendChild(document.createTextNode("Exceeds 18 lines"))
         }
+        else if(total%3!=0){
+            this.error.appendChild(document.createTextNode("Invalid number of lines"))
+        }
         else{
             for(let i=0; i<this.amountInput.length;i++){
                 this.amount[i] = this.amountInput[i].lastElementChild.value
+                this.numberOfGears = total/3
             }
         }
     }
@@ -202,7 +207,7 @@ function solve(){
     }
     // let test = [["e", 6, 9, 10], ["e", 4, 6, 9], ["e", 3, 4, 11], ["e", 5, 6, 11], ["e", 9, 10, 11], ["e", 8, 10, 11],…]
 
-    let solver = new NodeSolver(page.all,lineNames,page.amount)
+    let solver = new NodeSolver(page.all,lineNames,page.amount,page.numberOfGears)
     
     let answer = solver.solve()
     if(answer == "impossible"){
