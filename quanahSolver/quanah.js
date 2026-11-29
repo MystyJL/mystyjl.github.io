@@ -182,7 +182,7 @@ class ListManager{
 function deleteAll(){
     let view = document.getElementById("lastCheck")
     view.innerHTML = ""
-    page.full = []
+    page.all = []
 }
 let page = new ListManager()
 let quanah = document.getElementById("quanah")
